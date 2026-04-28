@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Spark / Databricks
+metastore_db/
+derby.log
+spark-warehouse/
+.databricks/
+
+# Data
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+*.parquet
+*.delta
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Build
+dist/
+build/
+data/sample/

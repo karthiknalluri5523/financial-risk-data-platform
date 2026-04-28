@@ -1,0 +1,36 @@
+# Source-system definitions consumed by src/ingestion/ingest_source.py.
+# Secrets must be resolved at runtime from Azure Key Vault, not committed here.
+
+sources:
+  core_banking:
+    type: jdbc
+    url: jdbc:sqlserver://core-banking.example.com:1433;database=BANK
+    table: dbo.transactions
+    user: ${KV:core-banking-user}
+    password: ${KV:core-banking-password}
+
+  crm:
+    type: jdbc
+    url: jdbc:postgresql://crm.example.com:5432/crm
+    table: public.customer_events
+    user: ${KV:crm-user}
+    password: ${KV:crm-password}
+
+  kyc:
+    type: parquet
+    path: abfss://kyc@storage.dfs.core.windows.net/exports/
+
+  market_data:
+    type: csv
+    path: abfss://market-feed@storage.dfs.core.windows.net/eod/
+
+  cards:
+    type: jdbc
+    url: jdbc:mysql://cards.example.com:3306/cards
+    table: cards.transactions
+    user: ${KV:cards-user}
+    password: ${KV:cards-password}
+
+  fx:
+    type: csv
+    path: abfss://fx-rates@storage.dfs.core.windows.net/daily/
