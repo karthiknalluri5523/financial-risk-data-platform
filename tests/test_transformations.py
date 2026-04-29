@@ -17,7 +17,9 @@ def test_clean_drops_null_ids(spark):
 
 
 def test_mask_pii_hashes_columns(spark):
-    df = spark.createDataFrame([("t1", "Karthik", "k@x.com")], ["transaction_id", "account_holder_name", "email"])
+    df = spark.createDataFrame(
+        [("t1", "Karthik", "k@x.com")],
+        ["transaction_id", "account_holder_name", "email"])
     out = mask_pii(df)
     row = out.first()
     assert row["account_holder_name"] != "Karthik"
@@ -42,7 +44,9 @@ def test_high_risk_filters(spark):
         ("t1", "a1", Decimal("10.0"), "USD", 0.9, datetime(2025, 1, 1)),
         ("t2", "a1", Decimal("10.0"), "USD", 0.5, datetime(2025, 1, 1)),
     ]
-    df = spark.createDataFrame(rows, ["transaction_id", "account_id", "amount", "currency", "risk_score", "transaction_ts"])
+    df = spark.createDataFrame(
+        rows,
+        ["transaction_id", "account_id", "amount", "currency", "risk_score", "transaction_ts"])
     out = high_risk(df).collect()
     assert len(out) == 1
     assert out[0]["transaction_id"] == "t1"

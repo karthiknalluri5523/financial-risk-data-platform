@@ -1,6 +1,7 @@
-from pyspark.sql import SparkSession
-import pytest
 import os
+
+import pytest
+from pyspark.sql import SparkSession
 
 # Pin Spark to loopback so it binds reliably on macOS Wi-Fi/VPN
 os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")

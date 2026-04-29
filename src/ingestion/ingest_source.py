@@ -7,7 +7,7 @@ with full audit columns, and registers metadata in Unity Catalog.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import yaml
 from pyspark.sql import DataFrame, SparkSession
@@ -51,7 +51,7 @@ def read_source(spark: SparkSession, source_cfg: dict) -> DataFrame:
 
 def add_audit_columns(df: DataFrame, source: str) -> DataFrame:
     return (
-        df.withColumn("_ingested_at", F.lit(datetime.now(timezone.utc)))
+        df.withColumn("_ingested_at", F.lit(datetime.now(UTC)))
         .withColumn("_source_system", F.lit(source))
         .withColumn("_record_hash", F.sha2(F.concat_ws("||", *df.columns), 256))
     )

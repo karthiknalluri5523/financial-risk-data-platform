@@ -37,15 +37,15 @@ class Rule:
     params: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
-    def not_null(cls, column: str) -> "Rule":
+    def not_null(cls, column: str) -> Rule:
         return cls(name=f"not_null::{column}", column=column, kind="not_null")
 
     @classmethod
-    def unique(cls, column: str) -> "Rule":
+    def unique(cls, column: str) -> Rule:
         return cls(name=f"unique::{column}", column=column, kind="unique")
 
     @classmethod
-    def in_set(cls, column: str, values: list[Any]) -> "Rule":
+    def in_set(cls, column: str, values: list[Any]) -> Rule:
         return cls(
             name=f"in_set::{column}",
             column=column,
@@ -54,7 +54,7 @@ class Rule:
         )
 
     @classmethod
-    def range(cls, column: str, min_value: float, max_value: float) -> "Rule":
+    def range(cls, column: str, min_value: float, max_value: float) -> Rule:
         return cls(
             name=f"range::{column}",
             column=column,
@@ -63,7 +63,7 @@ class Rule:
         )
 
     @classmethod
-    def regex(cls, column: str, pattern: str) -> "Rule":
+    def regex(cls, column: str, pattern: str) -> Rule:
         # validate at construction time
         re.compile(pattern)
         return cls(
